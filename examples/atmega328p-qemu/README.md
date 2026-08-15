@@ -1,0 +1,43 @@
+# ATmega328P QEMU Demo
+
+This demo builds the Nucleus SE sources for an ATmega328P and runs them on
+QEMU's Arduino Uno machine. It uses the round-robin scheduler so the AVR
+context switch is exercised on every task yield.
+
+## Requirements
+
+- `avr-gcc`
+- `avr-objcopy`
+- `avr-size`
+- `qemu-system-avr`
+
+## Build
+
+From the repository root:
+
+```sh
+make atmega328p
+```
+
+Or from this directory:
+
+```sh
+make
+```
+
+## Run On QEMU
+
+From the repository root:
+
+```sh
+make qemu-atmega328p
+```
+
+Exit QEMU with `Ctrl-C`.
+
+## Stack Sizing
+
+The AVR context switch stores one saved stack pointer per task and saves all
+32 AVR registers plus `SREG` on the task stack. Keep using the existing NUSE
+convention: declare task stacks as `ADDR` arrays and set
+`NUSE_Task_Stack_Size[]` to the number of `ADDR` entries.

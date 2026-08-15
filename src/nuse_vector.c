@@ -11,6 +11,8 @@
 
 #include "nuse.h"
 
+#if NUSE_TARGET == NUSE_TARGET_COLDFIRE
+
 #if (NUSE_SCHEDULER_TYPE != NUSE_TIME_SLICE_SCHEDULER) | (NUSE_TIMER_NUMBER != 0) | \
      NUSE_TASK_SLEEP | NUSE_SYSTEM_TIME_SUPPORT || NUSE_INCLUDE_EVERYTHING
 
@@ -72,6 +74,8 @@
     dc.l    _NUSE_Context_Swap
 
 #pragma endasm
+
+#endif
 
 #endif
 

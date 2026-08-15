@@ -12,6 +12,7 @@ void main(void)
     NUSE_Init();        /* initialize kernel data */
 
     /* user initialization code here */
+    NUSE_PORT_INITIALIZE();
 
     NUSE_Scheduler();   /* start tasks */
 }

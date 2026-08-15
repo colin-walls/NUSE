@@ -36,8 +36,12 @@
 *
 *************************************************************************/
 
+#if (NUSE_TARGET == NUSE_TARGET_AVR) && (NUSE_SCHEDULER_TYPE != NUSE_RUN_TO_COMPLETION_SCHEDULER)
+    static void Real_Time_Clock_ISR(void) __attribute__((used, noinline));
+#endif
+
 #if NUSE_SCHEDULER_TYPE == NUSE_RUN_TO_COMPLETION_SCHEDULER
-    INTERRUPT void NUSE_Real_Time_Clock_ISR(void)
+    INTERRUPT void NUSE_REAL_TIME_CLOCK_VECTOR(void)
 #else
     static void Real_Time_Clock_ISR(void)
 #endif
@@ -114,5 +118,5 @@
 }
 
 #if NUSE_SCHEDULER_TYPE != NUSE_RUN_TO_COMPLETION_SCHEDULER
-    NUSE_MANAGED_ISR(NUSE_Real_Time_Clock_ISR, Real_Time_Clock_ISR)
+    NUSE_MANAGED_ISR(NUSE_REAL_TIME_CLOCK_VECTOR, Real_Time_Clock_ISR)
 #endif

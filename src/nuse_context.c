@@ -15,8 +15,44 @@
 ************************************************************************/
 
 #include "nuse.h"
+#include "nuse_data.h"
 
-#if NUSE_SCHEDULER_TYPE != NUSE_RUN_TO_COMPLETION_SCHEDULER
+#if (NUSE_SCHEDULER_TYPE != NUSE_RUN_TO_COMPLETION_SCHEDULER) && (NUSE_TARGET == NUSE_TARGET_AVR)
+
+#if defined(__AVR_3_BYTE_PC__)
+    #error NUSE AVR port supports 16-bit program counters only
+#endif
+
+void NUSE_AVR_Initialize_Context(NUSE_TASK task)
+{
+    U8 *stack_pointer;
+
+    stack_pointer =
+        (U8 *)((ADDR *)NUSE_Task_Stack_Base[task] +
+        NUSE_Task_Stack_Size[task]) - 1;
+
+    NUSE_Task_Context[task][0] = (ADDR)stack_pointer;
+    NUSE_Task_Context[task][1] = NUSE_Task_Start_Address[task];
+}
+
+void NUSE_Context_Swap(void) __attribute__((naked));
+void NUSE_Context_Swap(void)
+{
+    __asm__ __volatile__(
+        NUSE_AVR_CONTEXT_SAVE_ASM
+        NUSE_AVR_CONTEXT_RESTORE_ASM);
+}
+
+void NUSE_Context_Load(void) __attribute__((naked));
+void NUSE_Context_Load(void)
+{
+    __asm__ __volatile__(
+        NUSE_AVR_CONTEXT_RESTORE_ASM);
+}
+
+#endif
+
+#if (NUSE_SCHEDULER_TYPE != NUSE_RUN_TO_COMPLETION_SCHEDULER) && (NUSE_TARGET == NUSE_TARGET_COLDFIRE)
 
 #pragma asm
 

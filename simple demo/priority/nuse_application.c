@@ -1,10 +1,12 @@
 #include "nuse.h"
 
 
+NUSE_SEMAPHORE sema;
+
 void task0(void)
 {
     STATUS ret;
-
+    NU_Sema
     while (TRUE)
         ret = NUSE_Task_Suspend(0);
 }

@@ -125,10 +125,9 @@ void NUSE_Init_Timer(NUSE_TIMER);
 /* Interrupts */
 
 #if NUSE_SCHEDULER_TYPE == NUSE_RUN_TO_COMPLETION_SCHEDULER
-    INTERRUPT void NUSE_Real_Time_Clock_ISR(void);
+    INTERRUPT void NUSE_REAL_TIME_CLOCK_VECTOR(void);
 #else
-    void NUSE_Real_Time_Clock_ISR(void);
+    void NUSE_REAL_TIME_CLOCK_VECTOR(void);
 #endif
 
 #endif  /* ! _NUSE_PROTOTYPES_H_ */
-

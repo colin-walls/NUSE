@@ -80,11 +80,11 @@
 
 #define NUSE_SEMAPHORE_NUMBER       0           /* Number of semaphores in the system - 0-16 */
 
-#define NUSE_SEMAPHORE_OBTAIN       FALSE       /* Service call enabler */
-#define NUSE_SEMAPHORE_RELEASE      FALSE       /* Service call enabler */
-#define NUSE_SEMAPHORE_RESET        FALSE       /* Service call enabler */
-#define NUSE_SEMAPHORE_INFORMATION  FALSE       /* Service call enabler */
-#define NUSE_SEMAPHORE_COUNT        FALSE       /* Service call enabler */
+#define NUSE_SEMAPHORE_OBTAIN       TRUE       /* Service call enabler */
+#define NUSE_SEMAPHORE_RELEASE      TRUE       /* Service call enabler */
+#define NUSE_SEMAPHORE_RESET        TRUE       /* Service call enabler */
+#define NUSE_SEMAPHORE_INFORMATION  TRUE       /* Service call enabler */
+#define NUSE_SEMAPHORE_COUNT        TRUE       /* Service call enabler */
 
 /*** Event groups ***/
 

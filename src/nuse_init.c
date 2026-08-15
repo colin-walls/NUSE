@@ -80,13 +80,19 @@
 
 void NUSE_Init_Task(NUSE_TASK task)
 {
+    (void)task;
+
     #if NUSE_SCHEDULER_TYPE != NUSE_RUN_TO_COMPLETION_SCHEDULER
-        NUSE_Task_Context[task][15] =                                   /* SR */
-            NUSE_STATUS_REGISTER;
-        NUSE_Task_Context[task][16] =                                   /* PC */
-            NUSE_Task_Start_Address[task];
-        NUSE_Task_Context[task][17] =                                   /* SP */
-            (U32 *)NUSE_Task_Stack_Base[task] + NUSE_Task_Stack_Size[task];
+        #if NUSE_TARGET == NUSE_TARGET_AVR
+            NUSE_AVR_Initialize_Context(task);
+        #else
+            NUSE_Task_Context[task][15] =                               /* SR */
+                NUSE_STATUS_REGISTER;
+            NUSE_Task_Context[task][16] =                               /* PC */
+                NUSE_Task_Start_Address[task];
+            NUSE_Task_Context[task][17] =                               /* SP */
+                (U32 *)NUSE_Task_Stack_Base[task] + NUSE_Task_Stack_Size[task];
+        #endif
     #endif
 
     #if NUSE_SIGNAL_SUPPORT || NUSE_INCLUDE_EVERYTHING
@@ -486,6 +492,8 @@ void NUSE_Init_Task(NUSE_TASK task)
 void NUSE_Init(void)
 {
     U8 index;
+
+    (void)index;
 
     /* global data */
 
