@@ -6,6 +6,8 @@ QEMU's Arduino Uno machine.
 It uses the round-robin scheduler so the AVR
 context switch is exercised on every task yield.
 
+NUSE is very didactical and has a very simple-smart architecture; arrays instead of linked-lists: wise, given an 8-bit target.
+
 ## Requirements
 
 - `avr-gcc`
