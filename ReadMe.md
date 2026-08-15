@@ -37,7 +37,7 @@ From the repository root:
 make atmega328p
 ```
 
-Or from ports/atmega328p
+Or from ports/avr
 
 ```sh
 make
