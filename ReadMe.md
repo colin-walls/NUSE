@@ -51,6 +51,9 @@ From the repository root:
 make qemu-atmega328p
 ```
 
+<img width="422" height="456" alt="image" src="https://github.com/user-attachments/assets/474f2587-58f0-4ab7-8b6e-a183e2f11406" />
+
+
 Exit QEMU with `Ctrl-C`.
 
 #### Stack Sizing
